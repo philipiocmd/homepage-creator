@@ -1,11 +1,27 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1220"><title>Project Homepage Generator</title>
 <style>
-:root{--bg:#0b1220;--panel:#131e31;--text:#f4f7fb;--muted:#9eacc1;--line:#ffffff1c;--accent:#75e0c1}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#28749b33,transparent 36rem),var(--bg);color:var(--text);font:15px Inter,system-ui,sans-serif}.shell{width:min(1160px,calc(100% - 32px));margin:auto}header{padding:23px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.08rem}.mark{width:38px;height:38px;border-radius:12px;background:var(--accent);color:#07151a;display:grid;place-items:center;font-weight:900}.muted,.hint{color:var(--muted)}.layout{display:grid;grid-template-columns:290px 1fr;gap:22px;padding:26px 0 50px}.side,.main{background:#131e31dd;border:1px solid var(--line);border-radius:19px;padding:19px;min-width:0}.side{height:max-content;position:sticky;top:15px}.eyebrow{font-size:.76rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:2px 0 13px}.items{display:grid;gap:8px}.tabbtn{width:100%;text-align:left}.tabbtn.active{border-color:#75e0c177;background:#75e0c111}.hidden{display:none!important}.item{display:flex;align-items:center;gap:9px;padding:9px;border:1px solid transparent;border-radius:12px;background:#ffffff08}.item.active{border-color:#75e0c177;background:#75e0c111}.mini{width:34px;height:34px;border-radius:10px;background:#ffffff20;display:grid;place-items:center;overflow:hidden;font-weight:900;flex:none}.mini img,.preview img{width:100%;height:100%;object-fit:cover}.itemname{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650}.item button{background:none;border:0;color:var(--muted);font-size:1.1rem;cursor:pointer}.btn{border:1px solid var(--line);border-radius:11px;padding:10px 13px;background:#ffffff0c;color:var(--text);font-weight:700;cursor:pointer}.btn:hover{background:#ffffff1b}.primary{background:var(--accent);color:#07151a;border-color:var(--accent)}.danger{color:#ffaaaa;border-color:#ff777755}.full{width:100%;margin-top:11px}.head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:22px}.head h1{margin:0;font-size:1.7rem;letter-spacing:-.05em}.head p{color:var(--muted);margin:6px 0 0;line-height:1.5}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:grid;gap:7px;min-width:0}.wide{grid-column:1/-1}label{font-size:.87rem;font-weight:700}input,textarea{font:inherit;color:var(--text);background:#0c1627;border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;outline:none}input:focus,textarea:focus{border-color:#75e0c1aa}textarea{min-height:100px;resize:vertical;line-height:1.5}.colourrow,.iconrow{display:flex;align-items:center;gap:9px}.colourrow input[type=color]{width:48px;height:43px;padding:3px}.preview{width:46px;height:46px;border-radius:12px;background:#ffffff20;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-weight:900;font-size:1.2rem;flex:none}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:23px;padding-top:18px;border-top:1px solid var(--line)}.spacer{flex:1}.generator{margin-top:22px;padding:18px;border:1px solid #75e0c144;border-radius:15px;background:#75e0c109}.generator h2{font-size:1.1rem;margin:0}.generator p{color:var(--muted);font-size:.87rem;line-height:1.5}.code{min-height:250px;max-height:520px;font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre;tab-size:2}.genactions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#e7fff7;color:#092019;padding:11px 16px;border-radius:11px;font-weight:750;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:780px){.layout{grid-template-columns:1fr}.side{position:static}.items{grid-template-columns:1fr 1fr}}@media(max-width:520px){.fields{grid-template-columns:1fr}.wide{grid-column:auto}.items{grid-template-columns:1fr}.head{display:block}.spacer{display:none}}
+:root{--bg:#0b1220;--panel:#131e31;--text:#f4f7fb;--muted:#9eacc1;--line:#ffffff1c;--accent:#75e0c1}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#28749b33,transparent 36rem),var(--bg);color:var(--text);font:15px Inter,system-ui,sans-serif}.shell{width:min(1160px,calc(100% - 32px));margin:auto}header{padding:23px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.08rem}.mark{width:38px;height:38px;border-radius:12px;background:var(--accent);color:#07151a;display:grid;place-items:center;font-weight:900}.muted,.hint{color:var(--muted)}.layout{display:grid;grid-template-columns:290px 1fr;gap:22px;padding:26px 0 50px}.side,.main{background:#131e31dd;border:1px solid var(--line);border-radius:19px;padding:19px;min-width:0}.side{height:max-content;max-height:calc(100vh - 30px);position:sticky;top:15px;display:flex;flex-direction:column;min-height:0;overflow:hidden}.items{max-height:min(48vh,520px);overflow-y:auto;overflow-x:hidden;padding-right:4px;align-content:start}.items::-webkit-scrollbar{width:7px}.items::-webkit-scrollbar-thumb{background:#ffffff2b;border-radius:99px}.eyebrow{font-size:.76rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:2px 0 13px}.items{display:grid;gap:8px}.tabbtn{width:100%;text-align:left}.tabbtn.active{border-color:#75e0c177;background:#75e0c111}.hidden{display:none!important}.item{display:flex;align-items:center;gap:9px;padding:9px;border:1px solid transparent;border-radius:12px;background:#ffffff08}.item.active{border-color:#75e0c177;background:#75e0c111}.mini{width:34px;height:34px;border-radius:10px;background:#ffffff20;display:grid;place-items:center;overflow:hidden;font-weight:900;flex:none}.mini img,.preview img{width:100%;height:100%;object-fit:cover}.itemname{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650}.item-actions{display:flex;align-items:center;gap:2px;flex:none}.item-actions button{background:none;border:0;color:var(--muted);font-size:.9rem;cursor:pointer;padding:5px 6px;border-radius:7px;line-height:1}.item-actions button:hover:not(:disabled){background:#ffffff18;color:var(--text)}.item-actions button:disabled{opacity:.25;cursor:default}.btn{border:1px solid var(--line);border-radius:11px;padding:10px 13px;background:#ffffff0c;color:var(--text);font-weight:700;cursor:pointer}.btn:hover{background:#ffffff1b}.primary{background:var(--accent);color:#07151a;border-color:var(--accent)}.danger{color:#ffaaaa;border-color:#ff777755}.full{width:100%;margin-top:11px}.head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:22px}.head h1{margin:0;font-size:1.7rem;letter-spacing:-.05em}.head p{color:var(--muted);margin:6px 0 0;line-height:1.5}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:grid;gap:7px;min-width:0}.wide{grid-column:1/-1}label{font-size:.87rem;font-weight:700}input,textarea{font:inherit;color:var(--text);background:#0c1627;border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;outline:none}input:focus,textarea:focus{border-color:#75e0c1aa}textarea{min-height:100px;resize:vertical;line-height:1.5}.colourrow,.iconrow{display:flex;align-items:center;gap:9px}.colourrow input[type=color]{width:48px;height:43px;padding:3px}.preview{width:46px;height:46px;border-radius:12px;background:#ffffff20;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-weight:900;font-size:1.2rem;flex:none}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:23px;padding-top:18px;border-top:1px solid var(--line)}.spacer{flex:1}.generator{margin-top:22px;padding:18px;border:1px solid #75e0c144;border-radius:15px;background:#75e0c109}.generator h2{font-size:1.1rem;margin:0}.generator p{color:var(--muted);font-size:.87rem;line-height:1.5}.code{min-height:250px;max-height:520px;font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre;tab-size:2}.genactions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#e7fff7;color:#092019;padding:11px 16px;border-radius:11px;font-weight:750;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:780px){.layout{grid-template-columns:1fr}.side{position:static;max-height:55vh}.items{grid-template-columns:1fr 1fr;max-height:32vh}}@media(max-width:520px){.fields{grid-template-columns:1fr}.wide{grid-column:auto}.items{grid-template-columns:1fr}.head{display:block}.spacer{display:none}}
+
+.item{min-width:0}
+.item-actions{margin-left:auto;flex-shrink:0;white-space:nowrap}
+.item-actions button{min-width:27px}
+.item-actions .edit-project-btn{color:var(--accent);background:#75e0c118;border:1px solid #75e0c155;padding:6px 8px;font-weight:800;font-size:.78rem;min-width:42px}
+.item-actions .edit-project-btn:hover{background:#75e0c133}
 </style></head><body>
 <header><div class="shell brand"><div class="mark">P</div><div>Homepage Generator<div class="muted" style="font-size:.83rem;font-weight:450">Build and export your project showcase</div></div></div></header>
-<main class="shell layout"><aside class="side"><div class="eyebrow">Your projects <span id="count"></span></div><div class="items" id="items"></div><button class="btn primary full" id="add">＋ Add project</button><button class="btn full" id="settingsTab">⚙ Homepage settings</button><button class="btn full" id="importHtml">↥ Import homepage HTML</button><input id="importFile" type="file" accept=".html,.htm,text/html" hidden></aside>
+<main class="shell layout"><aside class="side"><div class="eyebrow">Your projects <span id="count"></span></div><div class="items" id="items"></div><button class="btn primary full" id="add">＋ Add project</button><button class="btn full" id="settingsTab">⚙ Homepage settings</button><button class="btn full" id="advancedTab">⌘ Advanced options</button><button class="btn full" id="importHtml">↥ Import homepage HTML</button><input id="importFile" type="file" accept=".html,.htm,text/html" hidden></aside>
 <section class="main">
+<div id="advancedPanel" class="hidden">
+ <div class="head"><div><h1>Advanced options</h1><p>Extra tools for managing and importing your creator homepage.</p></div></div>
+ <div class="generator" style="margin:0"><h2>GitHub Site Adder</h2><p>Scan a public GitHub account for repositories containing HTML files, choose the projects you want, and add them to your homepage.</p><button class="btn primary" id="openGithubAdder">Open GitHub Site Adder ↗</button></div>
+</div>
+<div id="githubPanel" class="hidden">
+ <div class="head"><div><h1>GitHub Site Adder</h1><p>Find HTML projects in a public GitHub account and import their details automatically.</p></div><button class="btn" id="backAdvanced">← Advanced options</button></div>
+ <div class="fields"><div class="field wide"><label for="githubUsername">GitHub username</label><div class="colourrow"><input id="githubUsername" placeholder="e.g. octocat" autocomplete="off"><button class="btn primary" id="scanGithub">Scan account</button></div><div class="hint">Only public repositories can be scanned. GitHub's unauthenticated API has rate limits.</div></div></div>
+ <p id="githubStatus" class="muted" role="status" aria-live="polite"></p>
+ <div id="githubResults" class="hidden"><div class="toolbar" style="margin:16px 0 10px"><strong id="githubResultCount">Found projects</strong><div class="genactions" style="margin:0"><button class="btn" id="selectAllGithub">Select all</button><button class="btn" id="selectNoneGithub">Select none</button></div></div><div id="githubProjectList" class="items" style="max-height:420px;overflow:auto"></div><div class="actions"><span class="muted" id="githubSelectedCount">0 selected</span><span class="spacer"></span><button class="btn primary" id="addGithubProjects" disabled>Add projects</button></div></div>
+</div>
 <div id="settingsPanel" class="hidden"><div class="head"><div><h1>Homepage settings</h1><p>Customise the shared branding, wording and links for your generated homepage.</p></div></div><div class="generator" style="margin:0 0 20px"><h2>Homepage appearance & links</h2><p>Change the branding, homepage wording, default icon and GitHub profile/repository links here.</p><div class="fields">
 <div class="field"><label for="siteName">Website / brand name</label><input id="siteName" placeholder="e.g. My Portfolio"></div><div class="field"><label for="pageTitle">Browser tab title</label><input id="pageTitle" placeholder="e.g. Project Showcase"></div><div class="field wide"><label for="githubProfile">GitHub profile URL</label><input id="githubProfile" type="url" placeholder="https://github.com/username"></div><div class="field wide"><label for="footerText">Footer text</label><input id="footerText" placeholder="e.g. Built with care"></div>
 <div class="field wide"><label for="eyebrowText">Small heading above the title</label><input id="eyebrowText" value="A selection of projects"></div>
@@ -28,15 +44,145 @@ const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>
 const STORAGE_KEY='projectHomepageGenerator.v4';
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({projects,settings}))}catch(e){toast('Could not save: browser storage may be full')}}
 function restore(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved){if(Array.isArray(saved.projects))projects=saved.projects;if(saved.settings)Object.assign(settings,saved.settings)}}catch(e){}}
-function switchTab(tab){const isSettings=tab==='settings';$('settingsPanel').classList.toggle('hidden',!isSettings);$('projectPanel').classList.toggle('hidden',isSettings);$('settingsTab').classList.toggle('active',isSettings);$('add').classList.toggle('primary',!isSettings);if(isSettings)readSettings();}
+function switchTab(tab){const isSettings=tab==='settings',isAdvanced=tab==='advanced',isGithub=tab==='github';$('settingsPanel').classList.toggle('hidden',!isSettings);$('projectPanel').classList.toggle('hidden',isSettings||isAdvanced||isGithub);$('advancedPanel').classList.toggle('hidden',!isAdvanced);$('githubPanel').classList.toggle('hidden',!isGithub);$('settingsTab').classList.toggle('active',isSettings);$('advancedTab').classList.toggle('active',isAdvanced||isGithub);$('add').classList.toggle('primary',!isSettings&&!isAdvanced&&!isGithub);if(isSettings)readSettings();}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
-function render(){ $('count').textContent='('+projects.length+')';$('items').innerHTML=projects.map((p,i)=>`<div class="item ${!isNew&&i===selected?'active':''}"><div class="mini">${p.icon?`<img src="${esc(p.icon)}" onerror="this.parentElement.textContent='P'">`:'P'}</div><div class="itemname">${esc(p.name||'Untitled project')}</div><button data-edit="${i}" title="Edit project">✎</button></div>`).join('')||'<div class="muted">No projects yet — add your first!</div>';$('items').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{selected=+b.dataset.edit;isNew=false;load();render()})}
+function render(){ $('count').textContent='('+projects.length+')';$('items').innerHTML=projects.map((p,i)=>`<div class="item ${!isNew&&i===selected?'active':''}" data-project-row="${i}"><div class="mini">${p.icon?`<img src="${esc(p.icon)}" onerror="this.parentElement.textContent='P'">`:'P'}</div><div class="itemname">${esc(p.name||'Untitled project')}</div><div class="item-actions"><button data-move-up="${i}" title="Move up" aria-label="Move ${esc(p.name||'project')} up" ${i===0?'disabled':''}>↑</button><button data-move-down="${i}" title="Move down" aria-label="Move ${esc(p.name||'project')} down" ${i===projects.length-1?'disabled':''}>↓</button><button class="edit-project-btn" data-edit="${i}" title="Edit project" aria-label="Edit ${esc(p.name||'project')}">Edit</button></div></div>`).join('')||'<div class="muted">No projects yet — add your first!</div>';
+ $('items').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{selected=+b.dataset.edit;isNew=false;switchTab('projects');load();render()});
+ $('items').querySelectorAll('[data-move-up],[data-move-down]').forEach(b=>b.onclick=()=>moveProject(+((b.dataset.moveUp??b.dataset.moveDown)),b.hasAttribute('data-move-up')?-1:1));
+
+}
+function moveProject(index,direction){const target=index+direction;if(index<0||target<0||index>=projects.length||target>=projects.length)return;const [moved]=projects.splice(index,1);projects.splice(target,0,moved);if(!isNew){if(selected===index)selected=target;else if(direction<0&&selected===target)selected=index;else if(direction>0&&selected===target)selected=index;}render();persist();}
 function iconPreview(){let v=$('icon').value.trim();$('preview').innerHTML=v?`<img src="${esc(v)}" onerror="this.parentElement.textContent='P'">`:'P'}
 function load(){let p=projects[selected];if(!p)return;isNew=false;$('formtitle').textContent='Edit project';$('save').textContent='Save changes';$('remove').style.display='';$('name').value=p.name||'';$('description').value=p.description||'';$('link').value=p.link||'';$('repo').value=p.repo||'';$('tag').value=p.tag||'';$('colour').value=p.colour||'#176b83';$('picker').value=/^#[0-9a-f]{6}$/i.test(p.colour||'')?p.colour:'#176b83';$('icon').value=p.icon||'';$('upload').value='';iconPreview()}
 function blank(){isNew=true;selected=-1;$('formtitle').textContent='Add a project';$('save').textContent='Add project';$('remove').style.display='none';['name','description','link','repo','tag','icon'].forEach(id=>$(id).value='');$('colour').value='#176b83';$('picker').value='#176b83';$('upload').value='';iconPreview();render()}
 function read(){return{name:$('name').value.trim(),description:$('description').value.trim(),link:$('link').value.trim(),repo:$('repo').value.trim(),tag:$('tag').value.trim(),colour:/^(#[0-9a-f]{3,8}|[a-z]{3,20})$/i.test($('colour').value.trim())?$('colour').value.trim():'#176b83',icon:$('icon').value.trim()}}
 function save(){let p=read();if(!p.name||!p.link){toast('Please enter a project name and link');return}try{let u=new URL(p.link);if(!['http:','https:'].includes(u.protocol))throw 0}catch{toast('Enter a valid http or https link');return}if(isNew){projects.push(p);selected=projects.length-1;isNew=false}else projects[selected]=p;render();load();persist();toast('Project saved')}
 $('add').onclick=()=>{switchTab('projects');blank()};$('new').onclick=()=>{switchTab('projects');blank()};$('settingsTab').onclick=()=>switchTab('settings');$('save').onclick=save;$('remove').onclick=()=>{if(selected<0||!projects[selected])return;if(!confirm('Remove “'+projects[selected].name+'”?'))return;projects.splice(selected,1);if(projects.length){selected=Math.min(selected,projects.length-1);load()}else blank();render();persist();toast('Project removed')};
+
+
+$('advancedTab').onclick=()=>switchTab('advanced');
+$('openGithubAdder').onclick=()=>switchTab('github');
+$('backAdvanced').onclick=()=>switchTab('advanced');
+
+let githubCandidates=[];
+function githubPlainReadme(markdown){
+ if(!markdown)return '';
+ return markdown
+  .replace(/```[\s\S]*?```/g,' ')
+  .replace(/`([^`]+)`/g,'$1')
+  .replace(/!\[[^\]]*\]\([^)]*\)/g,' ')
+  .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')
+  .replace(/^#{1,6}\s*/gm,'')
+  .replace(/^\s*[-*+>]\s*/gm,'')
+  .replace(/<[^>]+>/g,' ')
+  .replace(/\r/g,'')
+  .split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).join(' ')
+  .replace(/\s+/g,' ').trim().slice(0,420);
+}
+function decodeGithubReadme(data){
+ try{return decodeURIComponent(escape(atob((data.content||'').replace(/\s/g,''))))}catch(e){
+  try{return atob((data.content||'').replace(/\s/g,''))}catch(_){return ''}
+ }
+}
+async function githubFetch(url){
+ const response=await fetch(url,{headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});
+ if(!response.ok)throw new Error(response.status===404?'Not found':response.status===403?'GitHub API rate limit reached':'GitHub API error ('+response.status+')');
+ return response.json();
+}
+async function inspectGithubRepo(repo){
+ const branch=repo.default_branch;
+ if(!branch)return null;
+ const tree=await githubFetch('https://api.github.com/repos/'+encodeURIComponent(repo.owner.login)+'/'+encodeURIComponent(repo.name)+'/git/trees/'+encodeURIComponent(branch)+'?recursive=1');
+ if(!Array.isArray(tree.tree)||!tree.tree.some(f=>f.type==='blob'&&/\.html?$/i.test(f.path)))return null;
+ let description='';
+ try{
+  const readme=await githubFetch('https://api.github.com/repos/'+encodeURIComponent(repo.owner.login)+'/'+encodeURIComponent(repo.name)+'/readme');
+  description=githubPlainReadme(decodeGithubReadme(readme));
+ }catch(e){}
+ let link='';
+ if(repo.homepage&&/^https?:\/\//i.test(repo.homepage))link=repo.homepage;
+ else{
+  try{
+   const pages=await githubFetch('https://api.github.com/repos/'+encodeURIComponent(repo.owner.login)+'/'+encodeURIComponent(repo.name)+'/pages');
+   if(pages.html_url)link=pages.html_url;
+  }catch(e){}
+ }
+ return {name:repo.name.replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim(),description,link,repo:repo.html_url,tag:'HTML project',colour:'#176b83',icon:'',selected:true,fullName:repo.full_name};
+}
+function updateGithubSelection(){
+ const selected=githubCandidates.filter(p=>p.selected).length;
+ $('githubSelectedCount').textContent=selected+' selected';
+ $('addGithubProjects').disabled=selected===0;
+}
+function renderGithubCandidates(){
+ $('githubProjectList').innerHTML=githubCandidates.map((p,i)=>`<label class="item" style="cursor:pointer;align-items:flex-start"><input type="checkbox" data-github-index="${i}" ${p.selected?'checked':''} style="width:18px;height:18px;flex:none;margin:8px 2px 0 0;accent-color:var(--accent)"><span class="mini" style="flex:none">HTML</span><span style="min-width:0;flex:1"><strong style="display:block;overflow-wrap:anywhere">${esc(p.name)}</strong><span class="hint" style="display:block;font-size:.82rem;overflow-wrap:anywhere">${esc(p.description||'No README description found.')}</span><span class="hint" style="display:block;font-size:.76rem;overflow-wrap:anywhere">${esc(p.fullName)}${p.link?' · GitHub Pages found':' · No GitHub Pages detected'}</span></span></label>`).join('');
+ $('githubProjectList').querySelectorAll('[data-github-index]').forEach(input=>input.onchange=()=>{githubCandidates[+input.dataset.githubIndex].selected=input.checked;updateGithubSelection()});
+ $('githubResults').classList.remove('hidden');
+ $('githubResultCount').textContent=githubCandidates.length+' HTML project'+(githubCandidates.length===1?'':'s')+' found';
+ updateGithubSelection();
+}
+$('selectAllGithub').onclick=()=>{githubCandidates.forEach(p=>p.selected=true);renderGithubCandidates()};
+$('selectNoneGithub').onclick=()=>{githubCandidates.forEach(p=>p.selected=false);renderGithubCandidates()};
+$('scanGithub').onclick=async()=>{
+ const username=$('githubUsername').value.trim().replace(/^@/,'').replace(/^https?:\/\/github\.com\//i,'').replace(/\/.*$/,'');
+ if(!/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(username)){toast('Enter a valid GitHub username');return}
+ const button=$('scanGithub');button.disabled=true;button.textContent='Scanning…';$('githubResults').classList.add('hidden');$('githubStatus').textContent='Loading public repositories for '+username+'…';githubCandidates=[];
+ try{
+  let repos=[],page=1;
+  while(true){
+   const batch=await githubFetch('https://api.github.com/users/'+encodeURIComponent(username)+'/repos?type=owner&sort=updated&per_page=100&page='+page);
+   if(!Array.isArray(batch))throw new Error('Unexpected response from GitHub.');
+   repos.push(...batch);if(batch.length<100)break;page++;if(page>10)break;
+  }
+  $('githubStatus').textContent='Checking '+repos.length+' public repositories for HTML files…';
+  let cursor=0,found=[];
+  async function worker(){
+   while(cursor<repos.length){
+    const repo=repos[cursor++];
+    try{const result=await inspectGithubRepo(repo);if(result)found.push(result)}catch(e){}
+    $('githubStatus').textContent='Checked '+Math.min(cursor,repos.length)+' of '+repos.length+' repositories… Found '+found.length+' HTML project(s).';
+   }
+  }
+  await Promise.all(Array.from({length:5},()=>worker()));
+  githubCandidates=found.sort((a,b)=>a.name.localeCompare(b.name));
+  if(!githubCandidates.length){$('githubStatus').textContent='No repositories containing HTML files were found. Check the username or try again later.'}
+  else{$('githubStatus').textContent='Scan complete. Choose the projects you want to add.';renderGithubCandidates()}
+ }catch(err){$('githubStatus').textContent='Could not scan this account: '+(err.message||'Unknown error')+'. GitHub may be rate-limiting requests.'}
+ finally{button.disabled=false;button.textContent='Scan account'}
+};
+$('addGithubProjects').onclick=()=>{
+ const chosen=githubCandidates.filter(p=>p.selected);
+ if(!chosen.length)return;
+
+ const existing=new Set(
+  projects.map(p=>(p.repo||'').toLowerCase()).filter(Boolean)
+ );
+
+ const fresh=chosen
+  .filter(p=>!existing.has((p.repo||'').toLowerCase()))
+  .map(({fullName,selected,...p})=>p);
+
+ if(!fresh.length){
+  toast('All selected projects are already in your homepage');
+  return;
+ }
+
+ // Keep existing projects and append new ones.
+ projects.push(...fresh);
+
+ selected=projects.length-1;
+ isNew=false;
+
+ persist();
+ render();
+ switchTab('projects');
+ load();
+
+ $('githubStatus').textContent=
+  fresh.length+' new project(s) added. Existing projects were kept.';
+
+ toast(fresh.length+' project(s) added — existing projects kept');
+};
 
 function readSettings(){['siteName','pageTitle','githubProfile','footerText','eyebrowText','heroLine1','heroLine2','heroDescription','sectionTitle','visitText','navProjectsText','navAboutText','footerGithubText','githubLabel','defaultIconText','defaultIcon','siteIcon'].forEach(k=>settings[k]=$(k).value.trim());}
 function loadSettings(){Object.keys(settings).forEach(k=>{if($(k))$(k).value=settings[k]});defaultIconPreview();}
@@ -66,137 +212,8 @@ function importFromCards(source){
  return cards.map(card=>({name:card.querySelector('h3')?.textContent?.trim()||'Imported project',description:card.querySelector('.desc')?.textContent?.trim()||'',link:card.querySelector('.visit')?.getAttribute('href')||card.querySelector('a[href]')?.getAttribute('href')||'',repo:card.querySelector('a[aria-label*=repository]')?.getAttribute('href')||'',tag:card.querySelector('.tag')?.textContent?.trim()||'',colour:card.style.getPropertyValue('--c').trim()||'#176b83',icon:card.querySelector('.icon img')?.getAttribute('src')||''}));
 }
 function readFileAsText(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result||''));r.onerror=()=>reject(new Error('Your browser could not read that file.'));r.readAsText(file);});}
-
-$('importHtml').onclick = () => $('importFile').click();
-
-$('importFile').onchange = async e => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    try {
-        const source = await readFileAsText(file);
-
-        if (!/<html\b/i.test(source)) {
-            throw new Error('The selected file is not an HTML document.');
-        }
-
-        let importedProjects, importedSettings = null;
-
-        try {
-            const script = extractScript(source);
-            importedProjects = readEmbeddedJSON(script, 'projects', '[');
-            importedSettings = readEmbeddedJSON(script, 'settings', '{');
-        } catch (primaryError) {
-            importedProjects = importFromCards(source);
-        }
-
-        if (!Array.isArray(importedProjects)) {
-            throw new Error('The project data is not a list.');
-        }
-
-        const cleanProjects = importedProjects.map(p => {
-            if (!p || typeof p !== 'object' || Array.isArray(p)) {
-                throw new Error('A project entry is invalid.');
-            }
-
-            const colour = /^(#[0-9a-f]{3,8}|[a-z]{3,20})$/i.test(String(p.colour || ''))
-                ? String(p.colour)
-                : '#176b83';
-
-            return {
-                name: String(p.name ?? ''),
-                description: String(p.description ?? ''),
-                link: String(p.link ?? ''),
-                repo: String(p.repo ?? ''),
-                tag: String(p.tag ?? ''),
-                colour,
-                icon: String(p.icon ?? '')
-            };
-        });
-
-        if (!confirm(
-            'Import ' + cleanProjects.length +
-            ' project(s)? Existing projects will be preserved.'
-        )) return;
-
-        // Normalise GitHub repository URLs
-        function normaliseRepo(url) {
-            return String(url || '')
-                .trim()
-                .toLowerCase()
-                .replace(/\/+$/, '')
-                .replace(/\.git$/, '');
-        }
-
-        // Collect existing repository URLs
-        const existingRepos = new Set(
-            projects
-                .filter(p => p.repo)
-                .map(p => normaliseRepo(p.repo))
-        );
-
-        // Remove duplicate repositories
-        const newProjects = cleanProjects.filter(p => {
-            if (!p.repo) return true;
-
-            const repo = normaliseRepo(p.repo);
-
-            if (existingRepos.has(repo)) return false;
-
-            existingRepos.add(repo);
-            return true;
-        });
-
-        // Append new projects instead of replacing existing ones
-        projects.push(...newProjects);
-
-        const duplicates = cleanProjects.length - newProjects.length;
-
-        // Import homepage settings if available
-        if (importedSettings) {
-            const allowed = [
-                'siteName', 'pageTitle', 'eyebrowText',
-                'heroLine1', 'heroLine2', 'heroDescription',
-                'sectionTitle', 'visitText', 'navProjectsText',
-                'navAboutText', 'footerGithubText', 'githubProfile',
-                'githubLabel', 'footerText', 'defaultIconText',
-                'defaultIcon', 'siteIcon'
-            ];
-
-            for (const key of allowed) {
-                if (Object.prototype.hasOwnProperty.call(importedSettings, key)) {
-                    settings[key] = String(importedSettings[key] ?? '');
-                }
-            }
-        }
-
-        // Refresh interface and save
-        selected = -1;
-        isNew = true;
-
-        loadSettings();
-        blank();
-        render();
-        persist();
-
-        $('code').value = '';
-        switchTab('projects');
-
-        toast(
-            newProjects.length + ' projects added' +
-            (duplicates ? ', ' + duplicates + ' duplicates skipped' : '')
-        );
-
-    } catch (err) {
-        alert(
-            'Import failed: ' + (err?.message || 'Unknown error') +
-            '\n\nChoose the standalone homepage HTML downloaded from Generate HTML, not the generator file.'
-        );
-    } finally {
-        e.target.value = '';
-    }
-};
-=async e=>{
+$('importHtml').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{
  const file=e.target.files?.[0];if(!file)return;
  try{
   const source=await readFileAsText(file);if(!/<html\b/i.test(source))throw new Error('The selected file is not an HTML document.');
