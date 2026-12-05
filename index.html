@@ -66,8 +66,137 @@ function importFromCards(source){
  return cards.map(card=>({name:card.querySelector('h3')?.textContent?.trim()||'Imported project',description:card.querySelector('.desc')?.textContent?.trim()||'',link:card.querySelector('.visit')?.getAttribute('href')||card.querySelector('a[href]')?.getAttribute('href')||'',repo:card.querySelector('a[aria-label*=repository]')?.getAttribute('href')||'',tag:card.querySelector('.tag')?.textContent?.trim()||'',colour:card.style.getPropertyValue('--c').trim()||'#176b83',icon:card.querySelector('.icon img')?.getAttribute('src')||''}));
 }
 function readFileAsText(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result||''));r.onerror=()=>reject(new Error('Your browser could not read that file.'));r.readAsText(file);});}
-$('importHtml').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{
+
+$('importHtml').onclick = () => $('importFile').click();
+
+$('importFile').onchange = async e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    try {
+        const source = await readFileAsText(file);
+
+        if (!/<html\b/i.test(source)) {
+            throw new Error('The selected file is not an HTML document.');
+        }
+
+        let importedProjects, importedSettings = null;
+
+        try {
+            const script = extractScript(source);
+            importedProjects = readEmbeddedJSON(script, 'projects', '[');
+            importedSettings = readEmbeddedJSON(script, 'settings', '{');
+        } catch (primaryError) {
+            importedProjects = importFromCards(source);
+        }
+
+        if (!Array.isArray(importedProjects)) {
+            throw new Error('The project data is not a list.');
+        }
+
+        const cleanProjects = importedProjects.map(p => {
+            if (!p || typeof p !== 'object' || Array.isArray(p)) {
+                throw new Error('A project entry is invalid.');
+            }
+
+            const colour = /^(#[0-9a-f]{3,8}|[a-z]{3,20})$/i.test(String(p.colour || ''))
+                ? String(p.colour)
+                : '#176b83';
+
+            return {
+                name: String(p.name ?? ''),
+                description: String(p.description ?? ''),
+                link: String(p.link ?? ''),
+                repo: String(p.repo ?? ''),
+                tag: String(p.tag ?? ''),
+                colour,
+                icon: String(p.icon ?? '')
+            };
+        });
+
+        if (!confirm(
+            'Import ' + cleanProjects.length +
+            ' project(s)? Existing projects will be preserved.'
+        )) return;
+
+        // Normalise GitHub repository URLs
+        function normaliseRepo(url) {
+            return String(url || '')
+                .trim()
+                .toLowerCase()
+                .replace(/\/+$/, '')
+                .replace(/\.git$/, '');
+        }
+
+        // Collect existing repository URLs
+        const existingRepos = new Set(
+            projects
+                .filter(p => p.repo)
+                .map(p => normaliseRepo(p.repo))
+        );
+
+        // Remove duplicate repositories
+        const newProjects = cleanProjects.filter(p => {
+            if (!p.repo) return true;
+
+            const repo = normaliseRepo(p.repo);
+
+            if (existingRepos.has(repo)) return false;
+
+            existingRepos.add(repo);
+            return true;
+        });
+
+        // Append new projects instead of replacing existing ones
+        projects.push(...newProjects);
+
+        const duplicates = cleanProjects.length - newProjects.length;
+
+        // Import homepage settings if available
+        if (importedSettings) {
+            const allowed = [
+                'siteName', 'pageTitle', 'eyebrowText',
+                'heroLine1', 'heroLine2', 'heroDescription',
+                'sectionTitle', 'visitText', 'navProjectsText',
+                'navAboutText', 'footerGithubText', 'githubProfile',
+                'githubLabel', 'footerText', 'defaultIconText',
+                'defaultIcon', 'siteIcon'
+            ];
+
+            for (const key of allowed) {
+                if (Object.prototype.hasOwnProperty.call(importedSettings, key)) {
+                    settings[key] = String(importedSettings[key] ?? '');
+                }
+            }
+        }
+
+        // Refresh interface and save
+        selected = -1;
+        isNew = true;
+
+        loadSettings();
+        blank();
+        render();
+        persist();
+
+        $('code').value = '';
+        switchTab('projects');
+
+        toast(
+            newProjects.length + ' projects added' +
+            (duplicates ? ', ' + duplicates + ' duplicates skipped' : '')
+        );
+
+    } catch (err) {
+        alert(
+            'Import failed: ' + (err?.message || 'Unknown error') +
+            '\n\nChoose the standalone homepage HTML downloaded from Generate HTML, not the generator file.'
+        );
+    } finally {
+        e.target.value = '';
+    }
+};
+=async e=>{
  const file=e.target.files?.[0];if(!file)return;
  try{
   const source=await readFileAsText(file);if(!/<html\b/i.test(source))throw new Error('The selected file is not an HTML document.');
